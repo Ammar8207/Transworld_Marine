@@ -1,7 +1,7 @@
 ---
 import { site } from "../config.js";
 
-const phoneHref = `tel:${site.phone.replace(/[^+\d]/g, "")}`;
+const phoneHref = site.phoneHref;
 ---
 
 <aside class="sticky-mobile-cta" data-sticky-mobile-cta transition:persist aria-label="Quick contact actions">

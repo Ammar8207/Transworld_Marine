@@ -18,7 +18,7 @@ import { services } from "../data/services.js";
       <h2>Company</h2>
       <nav aria-label="Footer company links">
         <a href="/about">About</a>
-        <a href="/ports">Ports</a>
+        <a href="/ports">Service Regions</a>
         <a href="/faq">FAQ</a>
         <a href="/news">News</a>
         <a href="/contact">Contact</a>
@@ -27,9 +27,9 @@ import { services } from "../data/services.js";
     <div>
       <h2>Contact</h2>
       <address>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a>
-        <span>{site.address}</span>
+        {site.emails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}
+        <a href={site.phoneHref}>{site.phone}</a>
+        <a href={site.addressUrl} target="_blank" rel="noopener noreferrer">{site.address}</a>
       </address>
     </div>
   </div>

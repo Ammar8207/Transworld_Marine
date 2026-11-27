@@ -11,9 +11,21 @@ const values = [
 const certifications = ["ISO 9001", "ISO 22000", "HACCP", "ISSA member"];
 
 const team = [
-  { name: "Maya Chen", role: "Managing Director" },
-  { name: "Owen Carter", role: "Operations Lead" },
-  { name: "Nadia Rahman", role: "Port Services Manager" },
+  {
+    name: "Mike Shaikh",
+    role: "President",
+    description: "Leads the company through strong business leadership, responsible management, and sustained organizational growth.",
+  },
+  {
+    name: "M. Usman Khan",
+    role: "Senior Account Executive",
+    description: "Manages client accounts, maintains dependable customer relationships, coordinates communication, and handles invoice preparation and issuance.",
+  },
+  {
+    name: "M. Sheheryar Khan",
+    role: "Sales & Marketing",
+    description: "Drives sales and market development through strategic outreach, focused growth, and lasting commercial relationships.",
+  },
 ];
 ---
 
@@ -24,7 +36,7 @@ const team = [
       <h1 id="story-title">Supply should be the steady part of the voyage.</h1>
       <div class="story-copy">
         <p>Transworld Marine began with a simple observation: vessel teams spend too much time chasing everyday essentials across fragmented port networks. We built a more dependable way to source provisions, stores, and the delivery support that connects them.</p>
-        <p>Today, our operations team works alongside crews, owners, and port agents across {stats.locations} locations and {stats.ports} ports, backed by {stats.years} years of experience. We stay close to the practical details because a well-timed delivery gives the people onboard one less thing to worry about.</p>
+        <p>Today, our operations team supports vessel supply requirements across the Middle East, United States, and Canada. Backed by 12 years of experience, we work closely with clients and maritime partners to coordinate dependable supplies and timely deliveries. We focus on the practical details so crews onboard can focus on what matters most.</p>
       </div>
     </section>
 
@@ -45,7 +57,13 @@ const team = [
     <section class="team" aria-labelledby="team-title">
       <div class="section-heading"><p class="eyebrow">The people behind the delivery</p><h2 id="team-title">A small team with a wide view.</h2></div>
       <div class="team-grid">
-        {team.map((member) => <article class="team-card"><div class="avatar" role="img" aria-label={`${member.name} avatar placeholder`}></div><h3>{member.name}</h3><p>{member.role}</p></article>)}
+        {team.map((member) => (
+          <article class="team-card">
+            <p class="member-role">{member.role}</p>
+            <h3>{member.name}</h3>
+            <p class="member-description">{member.description}</p>
+          </article>
+        ))}
       </div>
     </section>
 
@@ -68,12 +86,15 @@ const team = [
   h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.035em; }
   h3 { margin: 0 0 1rem; font-size: 1.5rem; }
   .value-grid, .certification-grid, .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-  .value-grid article, .team-card { padding: 1.75rem; border: 1px solid var(--border); background: var(--surface); }
+  .value-grid article, .team-card { padding: 1.75rem; border: 1px solid color-mix(in srgb, var(--border) 82%, var(--light-accent)); background: var(--surface); }
   .certification-grid { grid-template-columns: repeat(4, 1fr); }
   .badge { display: grid; min-height: 130px; place-items: center; border: 1px solid var(--border); color: var(--muted); text-align: center; font-weight: 700; }
   .team { border-top: 1px solid var(--border); }
-  .avatar { height: 190px; margin: -1.75rem -1.75rem 1.5rem; background: var(--border); }
-  .team-card h3 { margin-bottom: 0.35rem; }
+  .team-card { position: relative; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; box-shadow: 0 10px 28px color-mix(in srgb, var(--dark-bg) 7%, transparent); }
+  .team-card::before { position: absolute; top: -1px; right: -1px; left: -1px; height: 3px; background: var(--dark-bg); content: ""; }
+  .member-role { order: -1; margin: 0 0 0.75rem; color: var(--light-accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .team-card h3 { margin: 0 0 1.25rem; font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.15; }
+  .member-description { padding-top: 1.25rem; border-top: 1px solid var(--border); line-height: 1.65; }
   .cta { display: flex; justify-content: space-between; align-items: end; gap: 2rem; border-top: 1px solid var(--border); }
   .cta a { white-space: nowrap; }
   @media (max-width: 700px) { .story-copy, .value-grid, .team-grid { grid-template-columns: 1fr; } .certification-grid { grid-template-columns: repeat(2, 1fr); } .cta { align-items: flex-start; flex-direction: column; } .cta a { white-space: normal; } }

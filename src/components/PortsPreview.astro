@@ -1,7 +1,5 @@
 ---
-import { ports } from "../data/ports.js";
-
-const featuredPorts = ports.slice(0, 8);
+const serviceRegions = ["Middle East", "United States", "Canada"];
 ---
 
 <section class="ports-preview" aria-labelledby="ports-preview-title">
@@ -11,33 +9,35 @@ const featuredPorts = ports.slice(0, 8);
   <div class="ports-preview-inner">
     <div class="section-heading" data-reveal>
       <p class="eyebrow">Where we operate</p>
-      <h2 id="ports-preview-title">Present in 120+ ports worldwide</h2>
+      <h2 id="ports-preview-title">Serving clients across key global markets</h2>
     </div>
-    <section class="port-list" aria-label="Featured ports">
-      {featuredPorts.map((port, index) => (
-        <span class="port-pill" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
-          <strong>{port.name}</strong>
-          <span>{port.country}</span>
+    <section class="region-list" aria-label="Confirmed service regions">
+      {serviceRegions.map((region, index) => (
+        <span class="region-pill" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+          {region}
         </span>
       ))}
     </section>
-    <a class="ports-link" href="/ports">View all ports <span aria-hidden="true">-&gt;</span></a>
+    <a class="ports-link" href="/ports/">View Service Regions <span aria-hidden="true">-&gt;</span></a>
   </div>
 </section>
 
 <style>
   .ports-preview { position: relative; overflow: hidden; padding: clamp(5rem, 9vw, 8rem) clamp(1.25rem, 5vw, 3rem); background: var(--dark-bg); color: var(--dark-text); }
-  .ports-preview-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
+  .ports-preview-inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; }
   .world-map { position: absolute; top: 50%; left: 50%; width: min(1400px, 110%); height: auto; transform: translate(-50%, -50%); color: var(--accent); opacity: 0.06; }
   .world-map path { fill: currentColor; }
-  .section-heading { max-width: 720px; }
+  .section-heading { max-width: 720px; margin: 0; }
   .eyebrow { margin: 0 0 1rem; color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-  h2 { max-width: 12ch; margin: 0; font-size: clamp(2.3rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.035em; }
-  .port-list { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 980px; margin-top: 3rem; }
-  .port-pill { display: inline-flex; flex-wrap: wrap; gap: 0.45rem; align-items: baseline; padding: 0.65rem 0.9rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--dark-surface) 72%, transparent); }
-  .port-pill strong { color: var(--accent); font-size: 0.95rem; }
-  .port-pill span { color: var(--dark-text); opacity: 0.72; font-size: 0.82rem; }
-  .ports-link { display: inline-flex; gap: 0.45rem; align-items: center; margin-top: 2.5rem; color: var(--accent); font-weight: 700; text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent); text-underline-offset: 0.35rem; }
+  h2 { max-width: 14ch; margin: 0; font-size: clamp(2.15rem, 4.5vw, 4.25rem); line-height: 1.08; letter-spacing: -0.035em; }
+  .region-list { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 0.75rem 1rem; width: 100%; max-width: 980px; margin-top: 2.25rem; }
+  .region-pill { display: flex; min-height: 44px; align-items: center; justify-content: center; padding: 0.65rem 1rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--dark-surface) 72%, transparent); color: var(--dark-text); font-size: 0.95rem; font-weight: 700; white-space: nowrap; text-align: center; }
+  .ports-link { display: inline-flex; gap: 0.45rem; align-items: center; margin-top: 1.75rem; color: var(--accent); font-weight: 700; text-decoration-color: color-mix(in srgb, var(--accent) 65%, transparent); text-underline-offset: 0.35rem; }
   .ports-link:hover { color: var(--accent-hover); }
-  @media (max-width: 600px) { .port-pill { width: 100%; justify-content: space-between; } }
+  @media (max-width: 600px) {
+    h2 { max-width: 12ch; font-size: clamp(2rem, 10vw, 3rem); line-height: 1.06; }
+    .region-list { grid-template-columns: 1fr; width: 100%; gap: 0.65rem; margin-top: 1.75rem; }
+    .region-pill { width: 100%; }
+    .ports-link { margin-top: 1.5rem; }
+  }
 </style>

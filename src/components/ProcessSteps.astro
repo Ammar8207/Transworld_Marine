@@ -43,24 +43,24 @@ const steps = [
 
 <style>
   .process { padding: clamp(4rem, 7vw, 6rem) clamp(1.25rem, 5vw, 3rem) clamp(5rem, 8vw, 7rem); background: var(--light-bg); color: var(--light-text); }
-  .process-heading { max-width: 720px; margin: 0 0 4rem; }
+  .process-heading { max-width: 720px; margin: 0 auto 4rem; text-align: center; }
   .eyebrow { margin: 0 0 1rem; color: var(--light-accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
-  h2 { max-width: 15ch; margin: 0; font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -0.05em; }
-  .process-heading > p:last-child { max-width: 580px; margin: 1.5rem 0 0; color: var(--light-muted); line-height: 1.7; }
+  h2 { max-width: 15ch; margin: 0 auto; font-size: clamp(2.1rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -0.05em; }
+  .process-heading > p:last-child { max-width: 580px; margin: 1.5rem auto 0; color: var(--light-muted); line-height: 1.7; }
   .step-list { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1200px; margin: 0 auto; padding: 0; list-style: none; }
   .step-list::before { position: absolute; top: 2.25rem; right: 12.5%; left: 12.5%; height: 1px; transform-origin: left; background: var(--light-border); content: ""; }
-  .step { position: relative; z-index: 1; text-align: left; }
+  .step { position: relative; z-index: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .step-marker { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; margin: 0 0 1rem; border: 1px solid var(--light-accent); border-radius: 1rem; background: var(--accent-soft); color: var(--light-accent); }
-  .step-number { display: block; margin-bottom: 0.5rem; color: var(--light-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; }
+  .step-number { display: block; margin: 0 0 0.5rem; color: var(--light-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; }
   svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; }
   h3 { margin: 0 0 0.65rem; font-size: 1.35rem; }
-  .step > p { max-width: 210px; margin: 0; color: var(--light-muted); line-height: 1.6; }
+  .step > p { max-width: 210px; min-height: 3.2em; margin: 0; color: var(--light-muted); line-height: 1.6; }
   @keyframes process-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes process-step-in { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
   .process.in-view .step-list::before { animation: process-line var(--dur-slow) var(--ease) both; }
   .process.in-view .step-marker { opacity: 0; animation: process-step-in var(--dur) var(--ease) var(--step-delay) both; }
   @media (prefers-reduced-motion: reduce) { .process.in-view .step-list::before, .process.in-view .step-marker { opacity: 1; animation: none; transform: none; } }
   .process > .btn { display: table; margin: 3.5rem auto 0; }
-  @media (max-width: 900px) { .step-list { grid-template-columns: repeat(2, 1fr); gap: 3rem 1.5rem; } .step-list::before { display: none; } }
-  @media (max-width: 600px) { .process-heading { margin-bottom: 3rem; } .step-list { grid-template-columns: 1fr; gap: 2.5rem; } }
+  @media (max-width: 900px) { .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 1.5rem; } .step-list::before { display: none; } }
+  @media (max-width: 600px) { .process-heading { margin-bottom: 3rem; } .step-list { grid-template-columns: 1fr; gap: 2.5rem; } .step > p { max-width: 280px; min-height: 0; } }
 </style>

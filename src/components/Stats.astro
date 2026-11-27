@@ -1,10 +1,7 @@
 ---
-import { stats as siteStats } from "../config.js";
-
 const stats = [
-  { value: siteStats.ports, label: "Ports served" },
-  { value: siteStats.locations, label: "Locations" },
-  { value: siteStats.years, label: "Years of experience" },
+  { value: 3, label: "Regions served" },
+  { value: 12, label: "Years of experience" },
 ];
 ---
 
@@ -21,13 +18,12 @@ const stats = [
 
 <style>
   .stats { padding: 4.5rem clamp(1.25rem, 5vw, 3rem); background: var(--dark-bg); color: var(--dark-text); }
-  .stats-inner { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1200px; margin: 0 auto; }
-  .stat { padding: 1rem clamp(1rem, 4vw, 3rem); border-left: 1px solid var(--dark-border); }
-  .stat:last-child { border-right: 1px solid var(--dark-border); }
+  .stats-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1200px; margin: 0 auto; }
+  .stat { padding: 1rem clamp(1rem, 4vw, 3rem); border-right: 1px solid var(--dark-border); border-left: 1px solid var(--dark-border); text-align: center; }
   strong, span { display: block; }
   strong { color: var(--accent); font-size: clamp(3rem, 7vw, 6rem); line-height: 0.95; letter-spacing: -0.06em; }
   span { margin-top: 0.75rem; color: var(--dark-text); font-size: 1rem; }
-  @media (max-width: 600px) { .stats-inner { grid-template-columns: 1fr; gap: 1.5rem; } .stat, .stat:last-child { border: 0; padding: 0; } }
+  @media (max-width: 600px) { .stats-inner { grid-template-columns: 1fr; } .stat, .stat:last-child { border: 0; padding: 0; } }
 </style>
 
 <script>

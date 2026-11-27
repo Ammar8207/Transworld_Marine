@@ -61,13 +61,16 @@ const selectedTopic = topics.includes(requestedTopic ?? "") ? requestedTopic : "
         <button class="submit-button" type="submit">Send enquiry <span aria-hidden="true">-&gt;</span></button>
       </form>
 
-      <aside class="contact-details" aria-label="Office contact details">
+      <aside class="contact-details" aria-label="Address contact details">
         <p class="eyebrow">The operations desk</p>
         <h2>One point of contact, wherever you call.</h2>
         <dl>
-          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
-          <div><dt>Office</dt><dd>{site.address}</dd></div>
-          <div><dt>Phone</dt><dd><a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>{site.phone}</a></dd></div>
+          <div>
+            <dt>Email</dt>
+            <dd class="email-list">{site.emails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}</dd>
+          </div>
+          <div><dt>Address</dt><dd><a href={site.addressUrl} target="_blank" rel="noopener noreferrer">{site.address}</a></dd></div>
+          <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
         </dl>
       </aside>
     </div>
@@ -115,6 +118,7 @@ const selectedTopic = topics.includes(requestedTopic ?? "") ? requestedTopic : "
   dl div { padding: 1.25rem 0; border-top: 1px solid var(--border); }
   dt { margin-bottom: 0.5rem; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
   dd { margin: 0; line-height: 1.6; }
+  .email-list { display: flex; flex-direction: column; gap: 0.35rem; }
   a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 0.3rem; }
   @media (max-width: 760px) { .contact-layout { grid-template-columns: 1fr; } }
   @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } .full-width { grid-column: auto; } }

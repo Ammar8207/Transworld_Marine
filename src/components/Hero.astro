@@ -38,11 +38,49 @@ import { stats } from "../config.js";
     heroVideo.dataset.initialized = "true";
     const video = heroVideo;
     const source = heroSource;
+    let recoveryTimer: number | undefined;
+    let stallRecoveryCount = 0;
 
     function showPosterOnly() {
       video.pause();
       video.classList.add("poster-only");
       video.classList.remove("video-ready");
+    }
+
+    function startPlayback(force = false) {
+      if (document.hidden || video.classList.contains("poster-only") || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+
+      if (!force && !video.paused) return;
+
+      const playback = video.play();
+      if (playback) {
+        playback.catch((error: DOMException) => {
+          if (error.name !== "AbortError") {
+            console.warn("Hero video playback could not start:", error.message);
+          }
+        });
+      }
+    }
+
+    function syncVideoReadyState() {
+      if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        video.classList.add("video-ready");
+      }
+      startPlayback();
+    }
+
+    function scheduleStallRecovery() {
+      if (stallRecoveryCount >= 2) return;
+      if (recoveryTimer !== undefined) window.clearTimeout(recoveryTimer);
+
+      recoveryTimer = window.setTimeout(() => {
+        recoveryTimer = undefined;
+        if (document.hidden || video.classList.contains("poster-only")) return;
+
+        stallRecoveryCount += 1;
+        syncVideoReadyState();
+        startPlayback(true);
+      }, 1500);
     }
 
     function updateVideoMode() {
@@ -61,12 +99,36 @@ import { stats } from "../config.js";
         video.load();
       }
       video.classList.remove("poster-only");
+      stallRecoveryCount = 0;
+      syncVideoReadyState();
     }
 
-    video.addEventListener("canplay", () => video.classList.add("video-ready"));
+    video.addEventListener("loadedmetadata", syncVideoReadyState);
+    video.addEventListener("canplay", syncVideoReadyState);
+    video.addEventListener("playing", () => {
+      stallRecoveryCount = 0;
+      if (recoveryTimer !== undefined) window.clearTimeout(recoveryTimer);
+      recoveryTimer = undefined;
+      video.classList.add("video-ready");
+    });
+    video.addEventListener("waiting", scheduleStallRecovery);
+    video.addEventListener("stalled", scheduleStallRecovery);
+    video.addEventListener("ended", () => {
+      if (!video.loop) {
+        stallRecoveryCount = 0;
+        startPlayback();
+      }
+    });
     video.addEventListener("error", () => {
       if (source.getAttribute("src")) video.style.display = "none";
     });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        stallRecoveryCount = 0;
+        syncVideoReadyState();
+      }
+    });
+    window.addEventListener("pageshow", syncVideoReadyState);
     mobileQuery.addEventListener("change", updateVideoMode);
     reducedMotionQuery.addEventListener("change", updateVideoMode);
     updateVideoMode();
