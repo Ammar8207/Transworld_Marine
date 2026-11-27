@@ -17,12 +17,35 @@ const phoneHref = site.phoneHref;
     const observedElements = document.querySelectorAll<HTMLElement>("[data-primary-cta]");
     const isMobile = window.matchMedia("(max-width: 767px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const stickyBarWithObservers = stickyBar as HTMLElement & {
+      stickyObserver?: IntersectionObserver;
+      sizeObserver?: ResizeObserver;
+      sizeResizeHandler?: () => void;
+    };
     const existingObserver = stickyBar.dataset.observerInitialized === "true";
 
     if (existingObserver) {
-      const observer = (stickyBar as HTMLElement & { stickyObserver?: IntersectionObserver }).stickyObserver;
-      observer?.disconnect();
+      stickyBarWithObservers.stickyObserver?.disconnect();
     }
+    stickyBarWithObservers.sizeObserver?.disconnect();
+    if (stickyBarWithObservers.sizeResizeHandler) {
+      window.removeEventListener("resize", stickyBarWithObservers.sizeResizeHandler);
+      stickyBarWithObservers.sizeResizeHandler = undefined;
+    }
+
+    const updateReservedFooterSpace = () => {
+      const height = isMobile.matches ? stickyBar.getBoundingClientRect().height : 0;
+      document.documentElement.style.setProperty("--sticky-mobile-cta-height", `${Math.ceil(height)}px`);
+    };
+    if ("ResizeObserver" in window) {
+      const sizeObserver = new ResizeObserver(updateReservedFooterSpace);
+      sizeObserver.observe(stickyBar);
+      stickyBarWithObservers.sizeObserver = sizeObserver;
+    } else {
+      window.addEventListener("resize", updateReservedFooterSpace);
+      stickyBarWithObservers.sizeResizeHandler = updateReservedFooterSpace;
+    }
+    updateReservedFooterSpace();
 
     const visibleElements = new Set<Element>();
     const updateVisibility = (entries: IntersectionObserverEntry[]) => {
@@ -40,7 +63,7 @@ const phoneHref = site.phoneHref;
     if (observedElements.length > 0) {
       const observer = new IntersectionObserver(updateVisibility, { threshold: 0.15 });
       observedElements.forEach((element) => observer.observe(element));
-      (stickyBar as HTMLElement & { stickyObserver?: IntersectionObserver }).stickyObserver = observer;
+      stickyBarWithObservers.stickyObserver = observer;
       stickyBar.dataset.observerInitialized = "true";
     }
 

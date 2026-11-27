@@ -21,7 +21,7 @@ const regions = [
 ---
 
 <Layout title="Service Regions" description="Explore Transworld Marine service regions across the Middle East, United States, and Canada.">
-  <main class="regions-page">
+  <div class="regions-page">
     <header class="page-heading">
       <p class="eyebrow">Service regions</p>
       <h1>Marine supply across key regions.</h1>
@@ -42,17 +42,17 @@ const regions = [
           <title id="map-title">Transworld Marine service regions</title>
           <desc id="map-description">A stylized world map highlighting coverage areas in the Middle East, United States, and Canada.</desc>
           <path class="land" d="M73 159 126 111l72-18 57 23 44-12 50 26-13 31-43 14-20 34-52-3-30 31-47-19-38-35-34-10 1-24Zm242 76 32 6 27 31-5 40-28 49-24-11 3-42-27-26 22-25Zm87-53 45-20 47 9 21 26-21 24-51-3-35-16-6-20Zm87-53 42-18 35 9 42-17 65 12 47 24 64 4 45 24 62-8 68 24 43 32-16 29-58-3-30 22-47-14-40 17-49-12-48 17-37-26-52 7-34-25-48 4-32-25-44-14-22-29Zm51 106 35 7 15 22-20 21-39-7-12-21 21-22Zm-48 78 32 5 20 27-8 31-30 27-16 47-27 53-30-17-7-53 13-42-16-34 19-44Zm424-30 42-14 38 17 7 28-25 24-48-1-27-24 13-30Zm98 16 43-4 42 22-3 27-39 12-42-19-20-22 19-16Zm-10 78 43 10 24 28-12 29-39 2-28-29 12-40Zm-169 27 38-10 27 19-12 29-39 7-23-20 9-25Z" />
-          <g class="region-marker marker-middle-east" tabindex="0" role="img" aria-label="Middle East service region">
+          <g class="region-marker marker-middle-east" role="img" aria-label="Middle East service region">
             <circle cx="700" cy="252" r="14" />
             <circle cx="700" cy="252" r="30" />
             <text x="742" y="258">Middle East</text>
           </g>
-          <g class="region-marker marker-united-states" tabindex="0" role="img" aria-label="United States service region">
+          <g class="region-marker marker-united-states" role="img" aria-label="United States service region">
             <circle cx="268" cy="252" r="14" />
             <circle cx="268" cy="252" r="30" />
             <text x="310" y="258">United States</text>
           </g>
-          <g class="region-marker marker-canada" tabindex="0" role="img" aria-label="Canada service region">
+          <g class="region-marker marker-canada" role="img" aria-label="Canada service region">
             <circle cx="268" cy="150" r="14" />
             <circle cx="268" cy="150" r="30" />
             <text x="310" y="156">Canada</text>
@@ -82,7 +82,7 @@ const regions = [
         <a class="btn btn-primary" href="/contact">Request a quote <span aria-hidden="true">-&gt;</span></a>
       </div>
     </section>
-  </main>
+  </div>
 </Layout>
 
 <style>
@@ -99,11 +99,10 @@ const regions = [
   .map-stage { aspect-ratio: 2 / 1; margin-top: 1.75rem; overflow: hidden; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--light-surface); }
   .coverage-map { width: 100%; height: 100%; }
   .land { fill: #d8e6e3; stroke: #c9dad6; stroke-width: 1; }
-  .region-marker { color: var(--dark-bg); cursor: default; outline: none; }
+  .region-marker { color: var(--dark-bg); cursor: default; }
   .region-marker circle:first-of-type { fill: var(--accent); stroke: var(--light-surface); stroke-width: 4; filter: drop-shadow(0 5px 8px rgb(7 24 39 / 18%)); }
   .region-marker circle:last-of-type { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0.25; }
   .region-marker text { fill: var(--text); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; paint-order: stroke; stroke: var(--light-surface); stroke-width: 7px; stroke-linejoin: round; }
-  .region-marker:focus-visible circle:first-of-type { stroke: var(--light-accent); }
   .region-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(3rem, 6vw, 5rem); }
   .region-card { position: relative; min-height: 280px; display: flex; flex-direction: column; align-items: flex-start; padding: 1.75rem; border: 1px solid var(--border); border-top: 3px solid var(--dark-bg); background: var(--surface); box-shadow: 0 10px 28px rgb(16 42 56 / 6%); }
   .region-number { margin-bottom: 2.5rem; color: var(--light-accent); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; }
@@ -121,7 +120,7 @@ const regions = [
     .coverage-heading > p { text-align: left; }
     .map-stage { aspect-ratio: 1 / 1; }
     .coverage-map { width: 150%; max-width: none; transform: translateX(-17%); }
-    .region-marker text { font-size: 15px; }
+    .region-marker text { font-size: clamp(21px, calc(60px - 5.5vw), 42px); }
     .region-grid { grid-template-columns: 1fr; }
     .region-card { min-height: 250px; }
     .availability { align-items: flex-start; flex-direction: column; }

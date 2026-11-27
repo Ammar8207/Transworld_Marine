@@ -19,7 +19,6 @@ const imageURL = new URL(image, Astro.url);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <slot name="head" />
     <meta property="og:title" content={`${title} | ${site.name}`} />
     <meta property="og:description" content={description} />
@@ -38,16 +37,6 @@ const imageURL = new URL(image, Astro.url);
     <Footer />
     <StickyMobileCTA />
     <script src="../scripts/reveal.js"></script>
-    <script>
-      function initScrollRestoration() {
-        if (document.documentElement.dataset.scrollRestorationInitialized === "true") return;
-        document.documentElement.dataset.scrollRestorationInitialized = "true";
-        document.addEventListener("astro:after-swap", () => window.scrollTo(0, 0));
-      }
-
-      document.addEventListener("DOMContentLoaded", initScrollRestoration);
-      document.addEventListener("astro:page-load", initScrollRestoration);
-    </script>
   </body>
 </html>
 
@@ -91,7 +80,6 @@ const imageURL = new URL(image, Astro.url);
     -webkit-font-smoothing: antialiased;
   }
   main { width: 100%; }
-  @media (max-width: 767px) { main { padding-bottom: 80px; } }
   *, *::before, *::after { box-sizing: border-box; }
   .skip-link { position: absolute; top: 0; left: -9999px; z-index: 200; padding: 0.75rem 1rem; background: var(--accent); color: var(--dark-bg); font-weight: 700; text-decoration: none; }
   .skip-link:focus { position: fixed; top: 12px; left: 12px; }

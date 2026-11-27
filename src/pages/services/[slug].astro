@@ -49,7 +49,7 @@ const faqSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </Fragment>
-  <main class="service-page">
+  <div class="service-page">
     <Breadcrumbs crumbs={crumbs} />
     <section class="intro-section" aria-labelledby="service-title">
       <div class="intro-copy">
@@ -90,7 +90,7 @@ const faqSchema = {
       </div>
       <a class="btn btn-primary" href={`/contact?topic=${encodeURIComponent(service.title)}`}>Request a quote for {service.title} <span aria-hidden="true">-&gt;</span></a>
     </section>
-  </main>
+  </div>
 </Layout>
 
 <style>

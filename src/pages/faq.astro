@@ -48,7 +48,7 @@ const faqSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
   </Fragment>
 
-  <main class="faq-page">
+  <div class="faq-page">
     <section class="faq-hero" aria-labelledby="faq-title">
       <div class="faq-hero-inner">
         <p class="eyebrow">Common questions</p>
@@ -83,7 +83,7 @@ const faqSchema = {
       </div>
       <a class="btn btn-primary" href="/contact">Contact us <span aria-hidden="true">-&gt;</span></a>
     </section>
-  </main>
+  </div>
 </Layout>
 
 <script>
@@ -111,7 +111,19 @@ const faqSchema = {
       }
     }
 
+    function updateOpenAnswerHeights() {
+      faqItems.forEach((item) => {
+        if (!item.open) return;
+        const answer = item.querySelector<HTMLElement>("[data-faq-answer]");
+        if (answer) answer.style.maxHeight = `${answer.scrollHeight}px`;
+      });
+    }
+
     faqItems.forEach((item) => item.addEventListener("toggle", () => animateAnswer(item)));
+    window.addEventListener("resize", updateOpenAnswerHeights);
+    document.addEventListener("astro:before-swap", () => {
+      window.removeEventListener("resize", updateOpenAnswerHeights);
+    }, { once: true });
   }
 
   document.addEventListener("DOMContentLoaded", initFaq);

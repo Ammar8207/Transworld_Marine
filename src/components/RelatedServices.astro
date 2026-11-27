@@ -10,7 +10,7 @@ const relatedServices = services.filter((service) => service.slug !== current);
 ---
 
 <section class="related-services" aria-labelledby="related-services-title">
-  <p class="eyebrow">Also from Harborline</p>
+  <p class="eyebrow">More from Transworld Marine</p>
   <h2 id="related-services-title">Explore our other services.</h2>
   <div class="related-grid">
     {relatedServices.map((service) => (
@@ -41,4 +41,10 @@ const relatedServices = services.filter((service) => service.slug !== current);
   .related-card a span { display: inline-block; transition: transform var(--dur-fast) var(--ease); }
   .related-card a:hover span, .related-card a:focus-visible span { transform: translateX(4px); }
   @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 450px) {
+    .related-card { grid-template-columns: minmax(0, 1fr); }
+    .related-card img { display: block; width: 100%; height: 160px; min-height: 0; }
+    .related-card-content { min-width: 0; padding: 1rem; }
+    .related-card h3, .related-card p { overflow-wrap: anywhere; }
+  }
 </style>

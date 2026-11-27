@@ -41,7 +41,7 @@ const breadcrumbSchema = {
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </Fragment>
-  <main class="article-page">
+  <div class="article-page">
     <Breadcrumbs crumbs={crumbs} />
     <article>
       <header class="article-header">
@@ -56,7 +56,7 @@ const breadcrumbSchema = {
     <div class="article-actions">
       <a class="back-link" href="/news/">&lt;- Back to news</a>
     </div>
-  </main>
+  </div>
   <section class="related-insights" aria-labelledby="related-insights-title">
     <div class="related-insights-inner">
       <p class="eyebrow">More from our insights</p>
