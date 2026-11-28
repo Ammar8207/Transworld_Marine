@@ -1,7 +1,9 @@
 ---
+import { stats as companyStats } from "../config.js";
+
 const stats = [
   { value: 3, label: "Regions served" },
-  { value: 12, label: "Years of experience" },
+  { value: companyStats.years, suffix: "+", label: "In Business Since 1979" },
 ];
 ---
 
@@ -9,7 +11,7 @@ const stats = [
   <div class="stats-inner">
     {stats.map((stat) => (
       <div class="stat">
-        <strong data-count={stat.value}>{stat.value}</strong>
+        <strong data-count={stat.value} data-suffix={stat.suffix ?? ""}>{stat.value}{stat.suffix}</strong>
         <span>{stat.label}</span>
       </div>
     ))}
@@ -37,7 +39,7 @@ const stats = [
     function showFinalValue(counter: HTMLElement) {
       const value = counter.dataset.count;
       if (!value) return;
-      counter.textContent = value;
+      counter.textContent = `${value}${counter.dataset.suffix ?? ""}`;
       counter.dataset.counted = "true";
     }
 
@@ -50,7 +52,7 @@ const stats = [
 
       function tick(currentTime: number) {
         const progress = Math.min((currentTime - startTime) / duration, 1);
-        counter.textContent = String(Math.round(target * progress));
+        counter.textContent = `${Math.round(target * progress)}${counter.dataset.suffix ?? ""}`;
         if (progress < 1) requestAnimationFrame(tick);
         else counter.dataset.counted = "true";
       }

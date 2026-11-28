@@ -20,17 +20,30 @@ import { services } from "../data/services.js";
         <a href="/about">About</a>
         <a href="/ports">Service Regions</a>
         <a href="/faq">FAQ</a>
-        <a href="/news">News</a>
         <a href="/contact">Contact</a>
       </nav>
     </div>
-    <div>
+    <div class="footer-contact">
       <h2>Contact</h2>
       <address>
         {site.emails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}
         <a href={site.phoneHref}>{site.phone}</a>
         <a href={site.addressUrl} target="_blank" rel="noopener noreferrer">{site.address}</a>
       </address>
+      <section class="asia-office" aria-labelledby="asia-office-title">
+        <h3 id="asia-office-title">Asia Office</h3>
+        <address>
+          <span>Plot R 499, Federal B Area, Block 16, Gulberg Town, Karachi, Pakistan</span>
+          <div class="asia-contact">
+            <strong>M. Usman Khan</strong>
+            <a href="tel:+923343736470">+92 334 373 6470</a>
+          </div>
+          <div class="asia-contact">
+            <strong>M. Sheheryar Khan</strong>
+            <a href="tel:+923343736473">+92 334 373 6473</a>
+          </div>
+        </address>
+      </section>
     </div>
   </div>
   <div class="footer-bottom">
@@ -41,7 +54,7 @@ import { services } from "../data/services.js";
 
 <style>
   footer { padding: clamp(4rem, 7vw, 6rem) max(1.25rem, calc((100% - 1200px) / 2)) 1.5rem; background: var(--dark-bg); color: var(--dark-text); border-top: 1px solid var(--dark-border); }
-  .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+  .footer-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 1.55fr); gap: clamp(1.5rem, 4vw, 3rem); }
   .logo { color: var(--dark-text); font-size: 1.4rem; font-weight: 700; text-decoration: none; }
   .footer-brand p { max-width: 250px; margin: 1.25rem 0 0; color: var(--dark-text); opacity: 0.75; line-height: 1.6; }
   h2 { margin: 0 0 1.25rem; color: var(--dark-text); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
@@ -49,8 +62,15 @@ import { services } from "../data/services.js";
   footer a, address span { color: var(--dark-text); text-decoration-color: var(--accent); text-underline-offset: 0.25rem; }
   footer a:hover { color: var(--accent-hover); }
   address span { opacity: 0.75; line-height: 1.5; }
+  .footer-contact { min-width: 0; }
+  .footer-contact address a { overflow-wrap: anywhere; }
+  .asia-office { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--dark-border); }
+  .asia-office h3 { margin: 0 0 0.75rem; color: var(--accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .asia-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+  .asia-contact strong { color: var(--dark-text); font-size: 0.9rem; }
+  .asia-contact a { white-space: nowrap; }
   .footer-bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--dark-border); color: var(--dark-text); opacity: 0.75; font-size: 0.85rem; }
   @media (max-width: 767px) { footer { padding-bottom: calc(1.5rem + var(--sticky-mobile-cta-height, 0px)); } }
-  @media (max-width: 700px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } .footer-brand { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-brand, .footer-contact { grid-column: 1 / -1; } }
   @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } .footer-brand { grid-column: auto; } .footer-bottom { align-items: flex-start; flex-direction: column; } }
 </style>

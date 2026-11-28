@@ -27,7 +27,6 @@ const isCurrent = (path: string) => currentPath === path || (path === "/services
     </div>
     <a class:list={["nav-link", { active: isCurrent("/ports") }]} href="/ports" aria-current={isCurrent("/ports") ? "page" : undefined}>Service Regions</a>
     <a class:list={["nav-link", { active: isCurrent("/about") }]} href="/about" aria-current={isCurrent("/about") ? "page" : undefined}>About</a>
-    <a class:list={["nav-link", { active: isCurrent("/news") }]} href="/news" aria-current={isCurrent("/news") ? "page" : undefined}>News</a>
     <a class="btn btn-primary cta" href="/contact" aria-current={isCurrent("/contact") ? "page" : undefined}>Request a quote</a>
   </nav>
 </header>
