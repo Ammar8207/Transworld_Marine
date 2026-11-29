@@ -67,9 +67,13 @@ const selectedTopic = topics.includes(requestedTopic ?? "") ? requestedTopic : "
         <dl>
           <div>
             <dt>Email</dt>
-            <dd class="email-list">{site.emails.map((email) => <a href={`mailto:${email}`}>{email}</a>)}</dd>
+            <dd class="email-list">
+              <strong>Mike Shaikh</strong>
+              <a href="mailto:transworldmarine@gmail.com">transworldmarine@gmail.com</a>
+              <a href="mailto:mike@usshipsupplies.com">mike@usshipsupplies.com</a>
+            </dd>
           </div>
-          <div><dt>Address</dt><dd><a href={site.addressUrl} target="_blank" rel="noopener noreferrer">{site.address}</a></dd></div>
+          <div><dt>Address</dt><dd>{site.address}</dd></div>
           <div><dt>Phone</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
         </dl>
       </aside>
