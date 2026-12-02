@@ -16,7 +16,7 @@ const selectedTopic = topics.includes(requestedTopic ?? "") ? requestedTopic : "
     </header>
 
     <div class="contact-layout">
-      <form method="POST" action="https://formspree.io/f/YOUR_FORM_ID">
+      <form method="POST" action="https://formspree.io/f/mwlogzev">
         <div class="form-grid">
           <div class="field">
             <label for="name">Name <span aria-hidden="true">*</span></label>
@@ -59,6 +59,7 @@ const selectedTopic = topics.includes(requestedTopic ?? "") ? requestedTopic : "
           </div>
         </div>
         <button class="submit-button" type="submit">Send enquiry <span aria-hidden="true">-&gt;</span></button>
+        <p class="form-status" role="status" aria-live="polite" hidden></p>
       </form>
 
       <aside class="contact-details" aria-label="Address contact details">
@@ -92,8 +93,51 @@ const selectedTopic = topics.includes(requestedTopic ?? "") ? requestedTopic : "
     }
   }
 
+  function initContactForm() {
+    const form = document.querySelector<HTMLFormElement>(".contact-layout form");
+    if (!form || form.dataset.initialized === "true") return;
+    form.dataset.initialized = "true";
+
+    const submitButton = form.querySelector<HTMLButtonElement>(".submit-button");
+    const status = form.querySelector<HTMLParagraphElement>(".form-status");
+    if (!submitButton || !status) return;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
+
+      submitButton.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      status.hidden = true;
+      status.textContent = "";
+      status.dataset.state = "";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) throw new Error(`Form submission failed with status ${response.status}`);
+
+        status.textContent = "Thank you for contacting us! Your inquiry has been submitted successfully. Our team will get back to you shortly.";
+        status.dataset.state = "success";
+      } catch {
+        status.textContent = "We couldn't submit your inquiry. Please try again.";
+        status.dataset.state = "error";
+      } finally {
+        status.hidden = false;
+        submitButton.disabled = false;
+        form.removeAttribute("aria-busy");
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", initContactTopic);
   document.addEventListener("astro:page-load", initContactTopic);
+  document.addEventListener("DOMContentLoaded", initContactForm);
+  document.addEventListener("astro:page-load", initContactForm);
 </script>
 
 <style>
@@ -116,6 +160,10 @@ const selectedTopic = topics.includes(requestedTopic ?? "") ? requestedTopic : "
   input:focus-visible, select:focus-visible, textarea:focus-visible, .submit-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .submit-button { margin-top: 1.5rem; padding: 0.9rem 1.2rem; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: var(--bg); cursor: pointer; font: inherit; font-weight: 700; }
+  .submit-button:disabled { cursor: wait; opacity: 0.65; }
+  .form-status { margin: 1rem 0 0; line-height: 1.5; }
+  .form-status[data-state="success"] { color: var(--light-accent); }
+  .form-status[data-state="error"] { color: #b42318; }
   .contact-details { padding-top: 0.25rem; }
   .contact-details h2 { max-width: 360px; margin: 0; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.1; letter-spacing: -0.03em; }
   dl { margin: 3rem 0 0; }
