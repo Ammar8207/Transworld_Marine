@@ -4,8 +4,8 @@ import Footer from "../components/Footer.astro";
 import StickyMobileCTA from "../components/StickyMobileCTA.astro";
 import { site } from "../config.js";
 import { ClientRouter } from "astro:transitions";
-const { title = site.name, description = site.tagline, image = "/favicon.svg", type = "website" } = Astro.props;
-const documentTitle = title.endsWith(site.name) ? title : `${title} | ${site.name}`;
+const { title = site.name, description = site.tagline, image = "/favicon.svg", type = "website", noindex = false, canonical = true } = Astro.props;
+const documentTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
 const imageURL = new URL(image, Astro.url);
 ---
@@ -17,16 +17,17 @@ const imageURL = new URL(image, Astro.url);
     <ClientRouter />
     <title>{documentTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonicalURL} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <slot name="head" />
-    <meta property="og:title" content={`${title} | ${site.name}`} />
+    <meta property="og:title" content={documentTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:image" content={imageURL} />
     <meta property="og:url" content={canonicalURL} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | ${site.name}`} />
+    <meta name="twitter:title" content={documentTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
   </head>

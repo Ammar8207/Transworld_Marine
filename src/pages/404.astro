@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Page not found" description="The page you requested could not be found.">
+<Layout title="Page not found" description="The page you requested could not be found." noindex={true} canonical={false}>
   <div class="not-found">
     <p class="eyebrow">404</p>
     <h1>That page has left the quay.</h1>

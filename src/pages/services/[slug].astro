@@ -44,7 +44,7 @@ const faqSchema = {
 };
 ---
 
-<Layout title={service.title} description={service.summary}>
+<Layout title={service.seoTitle} description={service.summary}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />

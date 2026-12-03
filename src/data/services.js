@@ -2,6 +2,7 @@ export const services = [
   {
     slug: "provisions",
     title: "Provisions",
+    seoTitle: "Ship Provisions | Transworld Marine",
     image: "/images/img1.webp",
     imageAlt: "Provisions being prepared for delivery to a vessel",
     summary: "Fresh, frozen, and dry food delivered to keep your crew well supplied.",
@@ -23,6 +24,7 @@ export const services = [
   {
     slug: "stores",
     title: "Stores",
+    seoTitle: "Marine Stores Supply | Transworld Marine",
     image: "/images/img2.jpg",
     imageAlt: "Marine stores being prepared for delivery to a vessel",
     summary: "Reliable deck, engine, cabin, and safety supplies from trusted marine brands.",
@@ -44,6 +46,7 @@ export const services = [
   {
     slug: "logistics",
     title: "Logistics",
+    seoTitle: "Marine Logistics | Transworld Marine",
     image: "/images/img3.jpg",
     imageAlt: "Logistics cargo being coordinated for delivery to a vessel",
     summary: "Coordinated port delivery with one responsive point of contact.",
