@@ -18,7 +18,7 @@ const newsRedirects = {
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
+	site: 'https://marinesupplies.com',
 	integrations: [
 		sitemap(),
 		newsRedirects,
